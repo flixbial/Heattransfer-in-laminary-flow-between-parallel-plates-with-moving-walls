@@ -19,6 +19,17 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest -v
       - run: python run_study.py
+      - run: python plot_standard.py --output results/standard
+      - name: Export SVG payload for repository commit
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64
+          for p in sorted(Path('results/standard').glob('*.svg')):
+              data = base64.b64encode(p.read_bytes()).decode('ascii')
+              for i in range(0, len(data), 4000):
+                  print(f'FIGDATA {p.name} {i//4000:04d} {data[i:i+4000]}')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: validated-study-results
