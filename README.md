@@ -117,3 +117,10 @@ Reference: [Heat transfer lecture notes, Chapter 6, Table 6.2](https://opencours
   and neglect of dissipation must be checked for new physical conditions.
 - Next: extended Graetz equation including axial conduction and defined upstream/
   downstream boundary conditions; compare the near-inlet solution with this model.
+
+## Standard-case figures
+
+[Open the gallery of six scientific plots](docs/standard/README.md).
+The SVGs are tracked in Git and can be regenerated with `python plot_standard.py`.
+
+![Temperature field](docs/standard/02-temperaturfeld.svg)
